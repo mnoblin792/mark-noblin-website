@@ -1,0 +1,46 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+    <div class="button-row">
+        <a class="button" href="https://github.com/mnoblin792"><Icon name="mdi:github"/></a>
+        <a class="button" href="https://www.linkedin.com/in/marknoblin"><Icon name="mdi:linkedin"/></a>
+    </div>
+    <small>&copy; {year} Mark Noblin</small>
+</footer>
+
+<style>
+    footer {
+        margin-top: 2rem;
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+
+    .button-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--color-accent);
+        color: var(--color-text);
+        text-decoration: none;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .button:hover {
+        background-color: var(--color-primary);
+        color: var(--color-background);
+    }
+</style>

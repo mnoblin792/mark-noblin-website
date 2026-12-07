@@ -1,0 +1,25 @@
+---
+const initialTime = "multiple";
+---
+
+<span id="experience-years" class="js-target">
+    {initialTime}
+</span>
+
+<script>
+    const startDate = new Date('2019-01-02')
+    const today = new Date()
+
+    let years = today.getFullYear() - startDate.getFullYear();
+    const monthDiff = today.getMonth() - startDate.getMonth();
+
+    // Subtract 1 if the anniversary hasn't happened yet this year
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < startDate.getDate())) {
+        years--;
+    }
+
+    const yearText = document.getElementById('experience-years');
+    if (yearText) {
+        yearText.textContent = years.toString();
+    }
+</script>

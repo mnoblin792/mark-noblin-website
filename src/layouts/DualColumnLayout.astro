@@ -1,0 +1,38 @@
+---
+// src/layouts/DualColumnLayout.astro
+import BaseLayout from './Layout.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="dual-column-container">
+  <main class="main-column">
+    <slot /> <!-- Default slot for primary content -->
+  </main>
+  <aside class="sidebar-column">
+    <slot name="sidebar" /> <!-- Named slot for secondary content -->
+  </aside>
+</div>
+
+
+<style>
+  .dual-column-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Adjust ratio (e.g., 1fr 1fr for equal columns) */
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+
+  /* Stack columns vertically on mobile screens */
+  @media (max-width: 768px) {
+    .dual-column-container {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

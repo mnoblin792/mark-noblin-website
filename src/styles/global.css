@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+}
+
+:root {
+  --color-bg: #2d3142ff;
+  --color-surface: #bfc0c0ff;
+  --color-text: #ffffffff;
+  --color-primary: #ef8354ff;
+  --color-accent: #4f5d75ff;
+}
+
+	.layered-soft-shadow {
+		box-shadow: 
+		    0 2px 4px rgba(0, 0, 0, 0.06),
+    		0 8px 16px rgba(0, 0, 0, 0.08),
+    		0 16px 32px rgba(0, 0, 0, 0.1);
+	}
